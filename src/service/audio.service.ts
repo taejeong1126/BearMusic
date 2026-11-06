@@ -28,6 +28,7 @@ export default async function renderAudio(trackId: string, title: string, artist
     try {
         fs.mkdirSync(AUDIO_DIR, { recursive: true });
 
+        console.log('[STEP] YouTube 검색');
         const videos = await YouTube.search(`"Auto-generated" ${artist.replace(/\([^)]*\)/g, '').trim()} - ${title}`, {
             limit: 10,
             type: 'video'
@@ -49,7 +50,9 @@ export default async function renderAudio(trackId: string, title: string, artist
                 if (!description.includes('Auto-generated')) continue;
 
                 candidates.push({ id, channel });
-            } catch {
+            } catch (error) {
+                // Previously hidden: fetch failures (including UND_ERR_HEADERS_OVERFLOW).
+                console.warn(`[WARN] YouTube 영상 상세 조회 실패 (videoId=${video.id})`, error);
                 continue;
             }
         }

@@ -1,4 +1,5 @@
 import 'dotenv/config';
+import './http';
 import mongoose from 'mongoose';
 import cron from 'node-cron';
 import fs from 'node:fs';
