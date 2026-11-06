@@ -9,7 +9,7 @@
         "@remotion/media": "^4.0.457",
         "@remotion/renderer": "4.0.457",
         "@remotion/tailwind-v4": "4.0.457",
-        "axios": "^1.16.0",
+        "axios": "^1.21.0",
         "cheerio": "^1.2.0",
         "cli-progress": "^3.12.0",
         "dotenv": "^17.4.2",
@@ -24,7 +24,8 @@
         "remotion": "4.0.457",
         "sharp": "^0.34.5",
         "tailwindcss": "^4.2.4",
-        "youtube-dl-exec": "^3.1.6",
+        "undici": "^7.19.0",
+        "youtube-dl-exec": "^3.1.19",
         "youtube-sr": "^4.3.12"
     },
     "devDependencies": {
